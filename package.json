@@ -1,0 +1,96 @@
+{
+  "name": "d-rex",
+  "author": {
+    "name": "Gianluca Marino"
+  },
+  "description": "d-rex 🦖 multiplayer 3D dice: the host decides the values, every client replays the same seeded simulation.",
+  "version": "0.1.0",
+  "keywords": [
+    "3D",
+    "dice",
+    "roll",
+    "multiplayer",
+    "p2p",
+    "deterministic",
+    "rpg",
+    "dnd",
+    "tabletop",
+    "babylonjs"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/d-rex.es.js",
+  "main-dev": "./src/index",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview",
+    "play": "vite --config playground/vite.config.js",
+    "play:build": "vite build --config playground/vite.config.js",
+    "test:sim": "node test/determinism.mjs",
+    "test:replay": "node test/replay.mjs",
+    "test": "npm run test:sim && npm run test:replay && npm run test:style && npm run test:percentile && npm run test:layout && npm run test:package && npm run test:net",
+    "test:style": "node test/style.mjs",
+    "test:percentile": "node test/percentile.mjs",
+    "test:layout": "node test/layout.mjs",
+    "build:layout": "node tools/build-uv-layout.mjs flat",
+    "test:package": "node test/package.mjs",
+    "test:net": "node test/net.mjs",
+    "prepublishOnly": "npm test",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@babylonjs/core": "5.57.1",
+    "@babylonjs/loaders": "5.57.1",
+    "@babylonjs/materials": "5.57.1",
+    "copy-dir": "^1.3.0",
+    "node-abort-controller": "^3.1.1"
+  },
+  "devDependencies": {
+    "rollup-plugin-copy": "^3.5.0",
+    "rollup-plugin-delete": "^2.0.0",
+    "rollup-plugin-visualizer": "^5.12.0",
+    "vite": "^4.5.2",
+    "peerodactyl": "^0.1.2",
+    "trystero": "^0.27.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ]
+  },
+  "module": "./dist/d-rex.es.js",
+  "exports": {
+    ".": "./dist/d-rex.es.js",
+    "./core": "./src/core.js",
+    "./net": "./src/net.js",
+    "./assets/*": "./dist/assets/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src/core.js",
+    "src/net.js",
+    "src/components/sim",
+    "src/components/style.js",
+    "src/components/themePackage.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "peerodactyl": "^0.1.2"
+  },
+  "peerDependenciesMeta": {
+    "peerodactyl": {
+      "optional": true
+    }
+  }
+}

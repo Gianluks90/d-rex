@@ -1,0 +1,7 @@
+.drex-canvas {
+	opacity: 1;
+	transition: opacity 1s;
+}
+.drex-canvas--hide {
+	opacity: 0;
+}

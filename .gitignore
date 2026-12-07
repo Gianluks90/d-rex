@@ -1,0 +1,36 @@
+# dependencies
+node_modules
+
+# build output
+dist
+dist-ssr
+dist-playground
+stats.html
+*.tgz
+
+# editors / OS
+.DS_Store
+.idea
+.vscode
+.history
+*.swp
+
+# local env and logs
+.env
+.env.*
+*.local
+*.log
+npm-debug.log*
+
+# scratch
+notes.txt
+stash
+public-stash
+newModelFiles
+oldModelFiles
+oldFiles
+_to_delete
+
+# internal working notes
+docs/THEMES.md
+docs/EVO.md
