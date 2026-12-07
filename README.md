@@ -1,5 +1,7 @@
 # d-rex 🎲🦖
 
+> npm package: `dice-osaurus-rex`
+
 Multiplayer 3D dice for the browser. The host decides the values, every client replays the **same seeded physics simulation**, and the dice land exactly where the host said — with per-player styles, materials (glass, metal, neon…) and custom themes players can make from a template.
 
 - **Reproducible rolls** – send `{ seed, dice }` and every client runs the same fixed-step simulation, then a symmetry rotation snaps the final face to the decided value. Nobody has to trust anybody else's client.
@@ -12,24 +14,24 @@ Built on [BabylonJS](https://www.babylonjs.com/) and [AmmoJS](https://github.com
 ## Install
 
 ```bash
-npm install d-rex
+npm install dice-osaurus-rex
 npm install peerodactyl trystero   # optional: only for the networking example
 ```
 
-Static assets (physics engine and built-in themes) must be served by your app. Copy `node_modules/d-rex/dist/assets` to `public/assets/d-rex` and pass `assetPath: '/assets/d-rex/'`.
+Static assets (physics engine and built-in themes) must be served by your app. Copy `node_modules/dice-osaurus-rex/dist/assets` to `public/assets/d-rex` and pass `assetPath: '/assets/d-rex/'`.
 
 ## Entry points
 
 | Import | Contents | Runs in |
 | --- | --- | --- |
-| `d-rex` | the 3D renderer (`DiceBox`) plus everything below | browser |
-| `d-rex/core` | validation of styles, materials, themes and theme packages; roll notation; seeds. **No Babylon, no DOM** | browser, Node, server |
-| `d-rex/net` | `attachDiceRoom`: host decides, everybody replays | anywhere (you inject the client) |
+| `dice-osaurus-rex` | the 3D renderer (`DiceBox`) plus everything below | browser |
+| `dice-osaurus-rex/core` | validation of styles, materials, themes and theme packages; roll notation; seeds. **No Babylon, no DOM** | browser, Node, server |
+| `dice-osaurus-rex/net` | `attachDiceRoom`: host decides, everybody replays | anywhere (you inject the client) |
 
 ## Quick start (local)
 
 ```js
-import DiceBox, { newRollSeed } from 'd-rex'
+import DiceBox, { newRollSeed } from 'dice-osaurus-rex'
 
 const box = new DiceBox('#d-rex', {
   assetPath: '/assets/d-rex/',
@@ -54,7 +56,7 @@ const results = await box.replay({
 ```js
 import { PeerodactylClient, trysteroTransport } from 'peerodactyl'
 import { joinRoom } from 'trystero'
-import { attachDiceRoom } from 'd-rex/net'
+import { attachDiceRoom } from 'dice-osaurus-rex/net'
 
 const client = new PeerodactylClient({
   transport: trysteroTransport(joinRoom, { appId: 'my-app' }),
@@ -106,7 +108,7 @@ Values are quantized to 0.05 steps. For each theme + color + material combinatio
 A custom theme is a set of square images, one per die type, drawn over the flat theme's UV layout. The flat layout unfolds every die like a papercraft net, so adjacent faces stay connected on the image.
 
 ```js
-import { renderTemplate, createThemePackage } from 'd-rex'
+import { renderTemplate, createThemePackage } from 'dice-osaurus-rex'
 
 // 1. Theme template for the player to draw on (returns a canvas).
 //    background: null gives a transparent "guide" layer to keep above the drawing.
@@ -127,7 +129,7 @@ Transparent areas of the image take the style's `themeColor`. Die types without 
 A theme package is a single JSON file (`*.dicetheme.json`) that bundles images, material and color so a theme can be saved, imported and shared.
 
 ```js
-import { createThemePackage, parseThemePackage, stringifyThemePackage } from 'd-rex'
+import { createThemePackage, parseThemePackage, stringifyThemePackage } from 'dice-osaurus-rex'
 
 const pkg = createThemePackage({
   name: 'My theme',
